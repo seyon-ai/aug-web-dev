@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process — AugWeb | How We Work</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .process-section { padding: 6rem 5%; }
+    .process-steps { display: flex; flex-direction: column; gap: 0; margin-top: 4rem; }
+    .step-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 3rem;
+      position: relative;
+      padding-bottom: 4rem;
+    }
+    .step-row:last-child { padding-bottom: 0; }
+    .step-row::after {
+      content: '';
+      position: absolute;
+      left: 59px;
+      top: 60px;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold-dim), transparent);
+    }
+    .step-row:last-child::after { display: none; }
+    .step-num-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .step-circle {
+      width: 60px; height: 60px;
+      border: 1px solid var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      background: var(--card);
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .step-time {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .step-content { padding-top: 10px; }
+    .step-label { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .step-title { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: 2px; margin-bottom: 1rem; }
+    .step-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.8; max-width: 600px; margin-bottom: 1.5rem; }
+    .step-deliverables { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .deliv { background: rgba(201,168,76,0.07); border: 1px solid var(--gold-dim); padding: 5px 14px; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+    .guarantee { padding: 6rem 5%; background: var(--deep); }
+    .guarantee-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .guar-card { background: var(--card); border: 1px solid var(--border); padding: 2rem; text-align: center; transition: border-color 0.3s; }
+    .guar-card:hover { border-color: var(--gold-dim); }
+    .guar-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .guar-card h4 { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 0.6rem; }
+    .guar-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+    @media(max-width:768px){.step-row{grid-template-columns:1fr;}.step-row::after{display:none;}.step-num-wrap{flex-direction:row;justify-content:flex-start;}.guarantee-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">AUG<span>WEB</span><div><span class="since">EST. 2016</span></div></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="process.html">Process</a></li><li><a href="team.html">Team</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html" class="nav-cta">Get A Site</a></li></ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-close">✕</button><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="process.html">Process</a><a href="team.html">Team</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+
+<section class="page-hero" data-text="HOW">
+  <div class="section-label fade-up">◆ Our Process</div>
+  <div class="gold-line fade-up-d1"></div>
+  <h1 class="section-title fade-up-d1">FROM IDEA<br>TO <span>LIVE SITE</span><br>IN DAYS.</h1>
+  <p class="section-desc fade-up-d2">A battle-tested process refined over 8 years and 150+ projects. Every step exists to protect your time, budget, and vision.</p>
+</section>
+
+<section class="process-section">
+  <div class="section-label reveal">◆ The Playbook</div>
+  <div class="gold-line reveal"></div>
+  <h2 class="section-title reveal">6 STEPS TO<br><span>DOMINATION</span></h2>
+
+  <div class="process-steps">
+    <div class="step-row reveal">
+      <div class="step-num-wrap">
+        <div class="step-circle">01</div>
+        <div class="step-time">Day 1</div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">Discovery</div>
+        <h3 class="step-title">BRIEF & STRATEGY</h3>
+        <p class="step-desc">You tell us your vision. We listen, ask the right questions, and craft a strategic brief. We define goals, target audience, tech stack, and timeline — so everyone's aligned before a single line of code is written.</p>
+        <div class="step-deliverables">
+          <span class="deliv">Project Brief</span><span class="deliv">Tech Stack Decision</span><span class="deliv">Timeline</span><span class="deliv">Fixed Quote</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row reveal">
+      <div class="step-num-wrap">
+        <div class="step-circle">02</div>
+        <div class="step-time">Day 1–2</div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">Foundation</div>
+        <h3 class="step-title">DESIGN & WIREFRAME</h3>
+        <p class="step-desc">We design the full layout before building. You see exactly how your website will look and flow — page by page. Feedback is captured early, so no surprises later.</p>
+        <div class="step-deliverables">
+          <span class="deliv">Page Layouts</span><span class="deliv">Color Scheme</span><span class="deliv">Typography System</span><span class="deliv">Design Approval</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row reveal">
+      <div class="step-num-wrap">
+        <div class="step-circle">03</div>
+        <div class="step-time">Day 2–7</div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">Build</div>
+        <h3 class="step-title">DEVELOPMENT SPRINT</h3>
+        <p class="step-desc">We build fast and build right. Frontend first, then backend integration. Every component is mobile-tested, performance-optimized, and cross-browser checked as we go.</p>
+        <div class="step-deliverables">
+          <span class="deliv">Frontend Build</span><span class="deliv">Backend Setup</span><span class="deliv">API Integrations</span><span class="deliv">Mobile Testing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row reveal">
+      <div class="step-num-wrap">
+        <div class="step-circle">04</div>
+        <div class="step-time">Day 7–9</div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">Review</div>
+        <h3 class="step-title">CLIENT PREVIEW</h3>
+        <p class="step-desc">You get a private preview link. Test it on your phone, your laptop, your everything. Send us your feedback. We iterate fast — revisions are built into the schedule, not bolted on.</p>
+        <div class="step-deliverables">
+          <span class="deliv">Preview Link</span><span class="deliv">Revision Rounds</span><span class="deliv">Final Approval</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row reveal">
+      <div class="step-num-wrap">
+        <div class="step-circle">05</div>
+        <div class="step-time">Day 10</div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">Launch</div>
+        <h3 class="step-title">GO LIVE</h3>
+        <p class="step-desc">We handle the full deployment. Vercel or GitHub Pages setup, Firebase configuration, custom domain connection, SSL certificate — everything. You just share the link with the world.</p>
+        <div class="step-deliverables">
+          <span class="deliv">Vercel Deploy</span><span class="deliv">Domain Setup</span><span class="deliv">SSL Config</span><span class="deliv">Live Testing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row reveal">
+      <div class="step-num-wrap">
+        <div class="step-circle">06</div>
+        <div class="step-time">Ongoing</div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">Support</div>
+        <h3 class="step-title">POST-LAUNCH CARE</h3>
+        <p class="step-desc">We don't disappear after launch. Free bug fixes and minor tweaks for 7–30 days post-launch (depending on package). Plus we hand you full access to your codebase and accounts — it's yours.</p>
+        <div class="step-deliverables">
+          <span class="deliv">Bug Coverage</span><span class="deliv">Full Code Access</span><span class="deliv">Handover Docs</span><span class="deliv">Ongoing Support</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guarantee">
+  <div class="section-label reveal">◆ Our Guarantees</div>
+  <div class="gold-line reveal"></div>
+  <h2 class="section-title reveal">WE DON'T JUST<br><span>PROMISE.</span> WE DELIVER.</h2>
+  <div class="guarantee-grid">
+    <div class="guar-card reveal"><div class="guar-icon">⚡</div><h4>FAST DELIVERY</h4><p>Simple sites in 2–4 days. Complex platforms in 1–3 weeks. We move fast without sacrificing quality.</p></div>
+    <div class="guar-card reveal"><div class="guar-icon">🎯</div><h4>FIXED PRICING</h4><p>The quote you get is the price you pay. No surprises. No scope creep charges without your explicit approval.</p></div>
+    <div class="guar-card reveal"><div class="guar-icon">🔒</div><h4>YOU OWN IT</h4><p>Full source code delivered to you. Your domain. Your Firebase account. Your data. No vendor lock-in, ever.</p></div>
+    <div class="guar-card reveal"><div class="guar-icon">📱</div><h4>MOBILE-FIRST</h4><p>Every website we build is tested extensively on mobile. 60%+ of web traffic is mobile — we take that seriously.</p></div>
+    <div class="guar-card reveal"><div class="guar-icon">🔄</div><h4>REVISIONS INCLUDED</h4><p>Revisions are built into every package. We iterate until you love it — not just until you accept it.</p></div>
+    <div class="guar-card reveal"><div class="guar-icon">💬</div><h4>DIRECT COMMUNICATION</h4><p>No account managers. No middlemen. Direct WhatsApp access to the developer building your site.</p></div>
+  </div>
+</section>
+
+<section style="padding:6rem 5%;text-align:center">
+  <h2 class="section-title reveal">READY TO<br><span>START?</span></h2>
+  <p class="section-desc reveal" style="margin:1rem auto 2.5rem;text-align:center">Step 1 is a free conversation. Tell us your idea — we'll tell you exactly how to make it happen.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap" class="reveal">
+    <a href="contact.html" class="btn btn-gold">Start Now — It's Free →</a>
+    <a href="https://wa.me/918327641735" class="btn btn-outline">WhatsApp Directly</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">AUG<span>WEB</span></a><p>Building exceptional digital experiences since 2016.</p><br><div class="social-links"><a href="https://wa.me/918327641735">💬</a><a href="mailto:contact.augx@gmail.com">✉</a></div></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">E-Commerce</a></li><li><a href="services.html">SaaS Apps</a></li><li><a href="services.html">AI Integration</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/918327641735">+91 8327641735</a></li><li><a href="mailto:contact.augx@gmail.com">contact.augx@gmail.com</a></li><li><a href="contact.html">Get A Quote</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2024 <span>AugWeb</span> — Since <span>2016</span></div><div style="color:var(--gold-dim)">BUILT TO DOMINATE</div><a href="contact.html" style="color:var(--gold);text-decoration:none;font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px">START A PROJECT →</a></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

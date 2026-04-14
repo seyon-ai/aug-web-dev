@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — AugWeb | Start Your Project</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; padding: 4rem 5% 6rem; }
+    .contact-info-col { display: flex; flex-direction: column; gap: 1.5rem; }
+    .c-info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.8rem;
+      display: flex; align-items: center; gap: 1.2rem;
+      transition: border-color 0.3s;
+      text-decoration: none;
+    }
+    .c-info-card:hover { border-color: var(--gold-dim); }
+    .c-icon { width: 50px; height: 50px; background: rgba(201,168,76,0.1); border: 1px solid var(--gold-dim); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .c-label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+    .c-value { font-size: 1rem; color: var(--white); font-weight: 600; }
+    .c-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .availability { background: rgba(201,168,76,0.06); border: 1px solid var(--gold-dim); padding: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .avail-dot { width: 10px; height: 10px; background: #22c55e; border-radius: 50%; animation: pulse-gold 2s infinite; flex-shrink: 0; }
+    .avail-text { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 2px; color: var(--white); }
+    .avail-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .form-card { background: var(--card); border: 1px solid var(--border); padding: 2.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .submit-btn {
+      width: 100%; padding: 16px; background: var(--gold); color: var(--black); border: none; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; cursor: none; transition: background 0.3s; clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+    }
+    .submit-btn:hover { background: var(--gold-light); }
+    .form-note { font-family: var(--font-mono); font-size: 0.6rem; color: var(--muted); letter-spacing: 1px; text-align: center; margin-top: 1rem; }
+    .success-msg { display: none; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 1rem; text-align: center; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 2px; color: #22c55e; margin-top: 1rem; }
+    @media(max-width:1024px){.contact-layout{grid-template-columns:1fr;gap:3rem;}.form-row{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">AUG<span>WEB</span><div><span class="since">EST. 2016</span></div></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="process.html">Process</a></li><li><a href="team.html">Team</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html" class="nav-cta">Get A Site</a></li></ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-close">✕</button><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="process.html">Process</a><a href="team.html">Team</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+
+<section class="page-hero" data-text="CONTACT">
+  <div class="section-label fade-up">◆ Get In Touch</div>
+  <div class="gold-line fade-up-d1"></div>
+  <h1 class="section-title fade-up-d1">LET'S BUILD<br>SOMETHING<br><span>LEGENDARY.</span></h1>
+  <p class="section-desc fade-up-d2">Tell us your vision. We'll tell you exactly how to make it real — and what it costs. Free quote, always.</p>
+</section>
+
+<section class="contact-layout">
+  <div class="contact-info-col reveal">
+    <div class="availability">
+      <div class="avail-dot"></div>
+      <div><div class="avail-text">CURRENTLY AVAILABLE FOR PROJECTS</div><div class="avail-sub">Typical response time: within 4 hours</div></div>
+    </div>
+    <a href="https://wa.me/918327641735" class="c-info-card" target="_blank">
+      <div class="c-icon">💬</div>
+      <div><div class="c-label">WhatsApp</div><div class="c-value">+91 8327641735</div><div class="c-sub">Fastest response — message directly</div></div>
+    </a>
+    <a href="mailto:contact.augx@gmail.com" class="c-info-card">
+      <div class="c-icon">✉</div>
+      <div><div class="c-label">Email</div><div class="c-value">contact.augx@gmail.com</div><div class="c-sub">For detailed project briefs</div></div>
+    </a>
+    <div class="c-info-card" style="cursor:default">
+      <div class="c-icon">⏰</div>
+      <div><div class="c-label">Working Hours</div><div class="c-value">Mon – Sat, 9AM – 10PM IST</div><div class="c-sub">Sunday: emergency support only</div></div>
+    </div>
+    <div class="c-info-card" style="cursor:default">
+      <div class="c-icon">🌍</div>
+      <div><div class="c-label">We Work With</div><div class="c-value">Global Clients</div><div class="c-sub">India, UAE, US, UK, and worldwide</div></div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);padding:1.8rem">
+      <div class="section-label" style="margin-bottom:0.8rem">◆ What Happens Next</div>
+      <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:0.8rem">
+        <div style="display:flex;gap:12px;align-items:flex-start;font-size:0.85rem;color:var(--muted)"><span style="color:var(--gold);font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px;flex-shrink:0;margin-top:2px">01</span> You submit the form or WhatsApp us</div>
+        <div style="display:flex;gap:12px;align-items:flex-start;font-size:0.85rem;color:var(--muted)"><span style="color:var(--gold);font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px;flex-shrink:0;margin-top:2px">02</span> We reply with questions to understand your project</div>
+        <div style="display:flex;gap:12px;align-items:flex-start;font-size:0.85rem;color:var(--muted)"><span style="color:var(--gold);font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px;flex-shrink:0;margin-top:2px">03</span> You receive a detailed quote within 24 hours</div>
+        <div style="display:flex;gap:12px;align-items:flex-start;font-size:0.85rem;color:var(--muted)"><span style="color:var(--gold);font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px;flex-shrink:0;margin-top:2px">04</span> We kick off and build your site fast</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="form-card">
+      <div class="section-label" style="margin-bottom:0.5rem">◆ Project Brief</div>
+      <h3 style="font-family:var(--font-display);font-size:2rem;letter-spacing:2px;margin-bottom:2rem">GET A FREE <span style="color:var(--gold)">QUOTE</span></h3>
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Your Name *</label><input type="text" placeholder="John Doe" required></div>
+          <div class="form-group"><label>Email *</label><input type="email" placeholder="you@example.com" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>WhatsApp Number</label><input type="tel" placeholder="+91 9999999999"></div>
+          <div class="form-group"><label>Budget Range *</label>
+            <select required>
+              <option value="">Select budget...</option>
+              <option>$70 – $100 (Landing Page)</option>
+              <option>$100 – $200 (Full Website)</option>
+              <option>$200 – $500 (SaaS / E-Commerce)</option>
+              <option>$500+ (Enterprise Platform)</option>
+              <option>Let's discuss</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Website Type *</label>
+          <select required>
+            <option value="">What do you need?</option>
+            <option>Landing Page</option>
+            <option>Business Website</option>
+            <option>E-Commerce Store</option>
+            <option>SaaS Platform</option>
+            <option>Portfolio</option>
+            <option>Real-Time / Chat App</option>
+            <option>AI-Powered Website</option>
+            <option>Android WebView App</option>
+            <option>Other — I'll describe below</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Tell Us About Your Project *</label><textarea placeholder="Describe what you want to build. The more detail, the better our quote. Include any specific features, pages, integrations, or references you have." required></textarea></div>
+        <div class="form-group"><label>Timeline</label>
+          <select>
+            <option>As fast as possible</option>
+            <option>Within 1 week</option>
+            <option>Within 2 weeks</option>
+            <option>Within 1 month</option>
+            <option>Flexible</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">SEND PROJECT BRIEF →</button>
+        <div class="form-note">◆ FREE QUOTE — NO COMMITMENT REQUIRED — REPLY WITHIN 24 HOURS</div>
+        <div class="success-msg" id="successMsg">◆ MESSAGE SENT! WE'LL REPLY WITHIN 24 HOURS.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section style="padding:4rem 5% 6rem;text-align:center;background:var(--deep)">
+  <h2 class="section-title reveal">PREFER TO TALK<br><span>DIRECTLY?</span></h2>
+  <p class="section-desc reveal" style="margin:1rem auto 2.5rem;text-align:center">WhatsApp is the fastest way to reach us. Drop a message and we'll respond fast.</p>
+  <a href="https://wa.me/918327641735?text=Hi%20AugWeb!%20I%27m%20interested%20in%20building%20a%20website." class="btn btn-gold reveal" target="_blank">Open WhatsApp Chat →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">AUG<span>WEB</span></a><p>Building exceptional digital experiences since 2016.</p><br><div class="social-links"><a href="https://wa.me/918327641735">💬</a><a href="mailto:contact.augx@gmail.com">✉</a></div></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">E-Commerce</a></li><li><a href="services.html">SaaS Apps</a></li><li><a href="services.html">AI Integration</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/918327641735">+91 8327641735</a></li><li><a href="mailto:contact.augx@gmail.com">contact.augx@gmail.com</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2024 <span>AugWeb</span> — Since <span>2016</span></div><div style="color:var(--gold-dim)">BUILT TO DOMINATE</div><a href="contact.html" style="color:var(--gold);text-decoration:none;font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px">START A PROJECT →</a></div>
+</footer>
+<script src="script.js"></script>
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('successMsg').style.display = 'block';
+  e.target.reset();
+  setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 5000);
+}
+</script>
+</body>
+</html>

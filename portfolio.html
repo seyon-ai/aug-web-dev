@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — AugWeb | Our Work</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .port-filters { display: flex; gap: 0.8rem; margin: 2.5rem 0; flex-wrap: wrap; }
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      padding: 8px 20px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: none;
+      transition: all 0.3s;
+      text-transform: uppercase;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .port-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .port-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: none;
+      transition: all 0.4s;
+      position: relative;
+      group: true;
+    }
+    .port-card:hover { border-color: var(--gold-dim); transform: translateY(-6px); }
+    .port-thumb {
+      aspect-ratio: 16/10;
+      background: var(--deep);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .port-thumb-inner {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: rgba(201,168,76,0.12);
+      letter-spacing: 4px;
+      transition: transform 0.5s, color 0.5s;
+    }
+    .port-card:hover .port-thumb-inner { transform: scale(1.1); color: rgba(201,168,76,0.2); }
+    .port-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5,5,5,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .port-card:hover .port-thumb-overlay { opacity: 1; }
+    .port-thumb-overlay a {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 10px 24px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .port-thumb-overlay a:hover { background: var(--gold); color: var(--black); }
+    .port-info { padding: 1.5rem; }
+    .port-cat { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .port-name { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 2px; margin-bottom: 0.6rem; }
+    .port-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .port-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .port-tag { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 1px; border: 1px solid var(--border); padding: 3px 8px; color: var(--muted); }
+    .featured-port { grid-column: span 2; }
+    .featured-port .port-thumb { aspect-ratio: 16/7; }
+    .featured-port .port-thumb-inner { font-size: 7rem; }
+    .featured-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      padding: 4px 12px;
+      z-index: 1;
+    }
+    @media(max-width:1024px){.port-grid{grid-template-columns:repeat(2,1fr);}.featured-port{grid-column:span 2;}}
+    @media(max-width:768px){.port-grid{grid-template-columns:1fr;}.featured-port{grid-column:span 1;}.featured-port .port-thumb{aspect-ratio:16/10;}.featured-port .port-thumb-inner{font-size:4rem;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">AUG<span>WEB</span><div><span class="since">EST. 2016</span></div></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="process.html">Process</a></li><li><a href="team.html">Team</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html" class="nav-cta">Get A Site</a></li></ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-close">✕</button><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="process.html">Process</a><a href="team.html">Team</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+
+<section class="page-hero" data-text="WORK">
+  <div class="section-label fade-up">◆ Our Portfolio</div>
+  <div class="gold-line fade-up-d1"></div>
+  <h1 class="section-title fade-up-d1">WORK THAT<br><span>SPEAKS</span><br>FOR ITSELF</h1>
+  <p class="section-desc fade-up-d2">150+ projects delivered. Each one a case study in what happens when design meets engineering meets obsession.</p>
+</section>
+
+<section style="padding:0 5% 6rem">
+  <div class="port-filters">
+    <button class="filter-btn active" onclick="filterPort(this,'all')">All Projects</button>
+    <button class="filter-btn" onclick="filterPort(this,'ecommerce')">E-Commerce</button>
+    <button class="filter-btn" onclick="filterPort(this,'saas')">SaaS</button>
+    <button class="filter-btn" onclick="filterPort(this,'landing')">Landing Pages</button>
+    <button class="filter-btn" onclick="filterPort(this,'realtime')">Real-Time Apps</button>
+    <button class="filter-btn" onclick="filterPort(this,'portfolio')">Portfolios</button>
+  </div>
+
+  <div class="port-grid" id="portGrid">
+    <div class="port-card featured-port reveal" data-cat="ecommerce">
+      <span class="featured-badge">◆ FEATURED</span>
+      <div class="port-thumb">
+        <div class="port-thumb-inner">ZUNITRA</div>
+        <div class="port-thumb-overlay"><a href="https://zunitra-luxury-tawny.vercel.app" target="_blank">View Live ↗</a></div>
+      </div>
+      <div class="port-info">
+        <div class="port-cat">E-Commerce / Luxury Watches</div>
+        <div class="port-name">ZUNITRA LUXURY</div>
+        <p class="port-desc">Full luxury watch e-commerce store. AI-powered product generation, WhatsApp notifications, order tracking timeline, COD & card payments, admin panel, and Android WebView app.</p>
+        <div class="port-tags"><span class="port-tag">Firebase</span><span class="port-tag">Gemini AI</span><span class="port-tag">WhatsApp API</span><span class="port-tag">Vercel</span><span class="port-tag">Android App</span></div>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="saas">
+      <div class="port-thumb">
+        <div class="port-thumb-inner">FLOWAI</div>
+        <div class="port-thumb-overlay"><a href="https://seyon-ai.github.io/Flow-AI/" target="_blank">View Live ↗</a></div>
+      </div>
+      <div class="port-info">
+        <div class="port-cat">SaaS / AI Automation</div>
+        <div class="port-name">FLOW AI</div>
+        <p class="port-desc">AI-powered workflow automation builder. Multi-page SaaS with Firebase auth, drag-and-drop workflow builder, Gemini AI integration, and free DeepSeek fallback.</p>
+        <div class="port-tags"><span class="port-tag">Firebase Auth</span><span class="port-tag">Gemini</span><span class="port-tag">DeepSeek</span><span class="port-tag">SaaS</span></div>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="realtime">
+      <div class="port-thumb">
+        <div class="port-thumb-inner">HYDRA</div>
+        <div class="port-thumb-overlay"><a href="https://hidden-hydra.vercel.app" target="_blank">View Live ↗</a></div>
+      </div>
+      <div class="port-info">
+        <div class="port-cat">Real-Time / Chat Platform</div>
+        <div class="port-name">HIDDEN HYDRA</div>
+        <p class="port-desc">Real-time global chat platform with group rooms, DMs, friend requests, emoji reactions, typing indicators, and Cloudinary media storage.</p>
+        <div class="port-tags"><span class="port-tag">Firebase RTDB</span><span class="port-tag">Cloudinary</span><span class="port-tag">Anon Auth</span><span class="port-tag">Real-Time</span></div>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="portfolio">
+      <div class="port-thumb">
+        <div class="port-thumb-inner">CODE</div>
+        <div class="port-thumb-overlay"><a href="#" target="_blank">View Project ↗</a></div>
+      </div>
+      <div class="port-info">
+        <div class="port-cat">Tools / Code Editor</div>
+        <div class="port-name">PEPE CODE SPACE</div>
+        <p class="port-desc">Browser-based multi-language code editor with 15+ languages, live preview, project manager, templates, and full documentation. Dark/gold luxury aesthetic.</p>
+        <div class="port-tags"><span class="port-tag">CodeMirror 5</span><span class="port-tag">JSZip</span><span class="port-tag">Vanilla JS</span></div>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="landing">
+      <div class="port-thumb">
+        <div class="port-thumb-inner">LAUNCH</div>
+        <div class="port-thumb-overlay"><a href="contact.html">Build Yours ↗</a></div>
+      </div>
+      <div class="port-info">
+        <div class="port-cat">Landing Page / Conversion</div>
+        <div class="port-name">PREMIUM LAUNCH PAGE</div>
+        <p class="port-desc">High-conversion landing page with animated sections, lead capture, WhatsApp CTA integration, and custom luxury design. Deployed on Vercel.</p>
+        <div class="port-tags"><span class="port-tag">HTML/CSS</span><span class="port-tag">Animations</span><span class="port-tag">Vercel</span><span class="port-tag">Lead Gen</span></div>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="saas">
+      <div class="port-thumb">
+        <div class="port-thumb-inner">DASH</div>
+        <div class="port-thumb-overlay"><a href="contact.html">Build Yours ↗</a></div>
+      </div>
+      <div class="port-info">
+        <div class="port-cat">SaaS / Dashboard App</div>
+        <div class="port-name">ANALYTICS DASHBOARD</div>
+        <p class="port-desc">Real-time analytics dashboard with user management, dynamic charts, export features, and Firebase backend. Built for a logistics company.</p>
+        <div class="port-tags"><span class="port-tag">Firebase</span><span class="port-tag">Chart.js</span><span class="port-tag">Auth</span><span class="port-tag">Admin</span></div>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="ecommerce">
+      <div class="port-thumb">
+        <div class="port-thumb-inner">STORE</div>
+        <div class="port-thumb-overlay"><a href="contact.html">Build Yours ↗</a></div>
+      </div>
+      <div class="port-info">
+        <div class="port-cat">E-Commerce / Fashion</div>
+        <div class="port-name">BOUTIQUE STORE</div>
+        <p class="port-desc">Fashion boutique online store with product filtering, size/color variants, wishlist, and integrated WhatsApp order placement system.</p>
+        <div class="port-tags"><span class="port-tag">Firebase</span><span class="port-tag">WhatsApp</span><span class="port-tag">Cart</span><span class="port-tag">Variants</span></div>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="portfolio">
+      <div class="port-thumb">
+        <div class="port-thumb-inner">FOLIO</div>
+        <div class="port-thumb-overlay"><a href="contact.html">Build Yours ↗</a></div>
+      </div>
+      <div class="port-info">
+        <div class="port-cat">Portfolio / Personal Brand</div>
+        <div class="port-name">CREATIVE PORTFOLIO</div>
+        <p class="port-desc">Premium personal portfolio with project showcases, animated skill bars, contact form, and a bold dark/gold design language.</p>
+        <div class="port-tags"><span class="port-tag">HTML/CSS/JS</span><span class="port-tag">Animations</span><span class="port-tag">Vercel</span></div>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="realtime">
+      <div class="port-thumb">
+        <div class="port-thumb-inner">LIVE</div>
+        <div class="port-thumb-overlay"><a href="contact.html">Build Yours ↗</a></div>
+      </div>
+      <div class="port-info">
+        <div class="port-cat">Real-Time / Community</div>
+        <div class="port-name">COMMUNITY HUB</div>
+        <p class="port-desc">Private community platform with role-based rooms, moderation tools, announcement channels, and member directory. Handles 1000+ concurrent users.</p>
+        <div class="port-tags"><span class="port-tag">Firebase RTDB</span><span class="port-tag">Roles</span><span class="port-tag">Moderation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:6rem 5%;text-align:center;background:var(--deep)">
+  <h2 class="section-title reveal">YOUR PROJECT<br>COULD BE <span>NEXT</span></h2>
+  <p class="section-desc reveal" style="margin:1rem auto 2.5rem;text-align:center">Join 150+ businesses that trusted AugWeb with their digital presence.</p>
+  <a href="contact.html" class="btn btn-gold reveal">Start Your Project →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">AUG<span>WEB</span></a><p>Building exceptional digital experiences since 2016.</p><br><div class="social-links"><a href="https://wa.me/918327641735">💬</a><a href="mailto:contact.augx@gmail.com">✉</a></div></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">E-Commerce</a></li><li><a href="services.html">SaaS Apps</a></li><li><a href="services.html">AI Integration</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/918327641735">+91 8327641735</a></li><li><a href="mailto:contact.augx@gmail.com">contact.augx@gmail.com</a></li><li><a href="contact.html">Get A Quote</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2024 <span>AugWeb</span> — Since <span>2016</span></div><div style="color:var(--gold-dim)">BUILT TO DOMINATE</div><a href="contact.html" style="color:var(--gold);text-decoration:none;font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px">START A PROJECT →</a></div>
+</footer>
+<script src="script.js"></script>
+<script>
+function filterPort(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.port-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>

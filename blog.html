@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — AugWeb | Web Dev Insights</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 4rem 5% 6rem; }
+    .blog-card { background: var(--card); border: 1px solid var(--border); overflow: hidden; transition: all 0.4s; cursor: none; }
+    .blog-card:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
+    .blog-thumb {
+      aspect-ratio: 16/9;
+      background: var(--deep);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-thumb-text { font-family: var(--font-display); font-size: 5rem; color: rgba(201,168,76,0.1); letter-spacing: 4px; transition: transform 0.5s; }
+    .blog-card:hover .blog-thumb-text { transform: scale(1.08); }
+    .blog-cat-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      padding: 4px 10px;
+      font-weight: 700;
+    }
+    .blog-info { padding: 1.5rem; }
+    .blog-meta { display: flex; gap: 1rem; align-items: center; margin-bottom: 0.8rem; }
+    .blog-date { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 2px; color: var(--muted); }
+    .blog-read { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 2px; color: var(--gold); }
+    .blog-title { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 1px; margin-bottom: 0.7rem; line-height: 1.2; }
+    .blog-excerpt { font-size: 0.83rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+    .blog-link { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 2px; color: var(--gold-dim); text-decoration: none; text-transform: uppercase; transition: color 0.3s; }
+    .blog-card:hover .blog-link { color: var(--gold); }
+    .blog-featured { grid-column: span 2; }
+    .blog-featured .blog-thumb { aspect-ratio: 16/8; }
+    .blog-featured .blog-thumb-text { font-size: 9rem; }
+    .blog-featured .blog-title { font-size: 2rem; }
+    .blog-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+    .sidebar-card { background: var(--card); border: 1px solid var(--border); padding: 1.5rem; }
+    .sidebar-card h4 { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 1.2rem; }
+    .cat-link { display: block; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.3s; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 1px; }
+    .cat-link:last-child { border-bottom: none; }
+    .cat-link:hover { color: var(--white); }
+    .cat-link span { color: var(--gold); float: right; }
+    .news-item { padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
+    .news-item:last-child { border-bottom: none; }
+    .news-item-title { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .news-item-date { font-family: var(--font-mono); font-size: 0.58rem; color: var(--muted); letter-spacing: 1px; }
+    .blog-layout { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; padding: 0 5% 6rem; }
+    @media(max-width:1024px){.blog-layout{grid-template-columns:1fr;}.blog-featured{grid-column:span 1;}.blog-grid{grid-template-columns:1fr 1fr;}}
+    @media(max-width:768px){.blog-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">AUG<span>WEB</span><div><span class="since">EST. 2016</span></div></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="process.html">Process</a></li><li><a href="team.html">Team</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html" class="nav-cta">Get A Site</a></li></ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-close">✕</button><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="process.html">Process</a><a href="team.html">Team</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+
+<section class="page-hero" data-text="BLOG">
+  <div class="section-label fade-up">◆ Insights</div>
+  <div class="gold-line fade-up-d1"></div>
+  <h1 class="section-title fade-up-d1">KNOWLEDGE<br>THAT BUILDS<br><span>EMPIRES.</span></h1>
+  <p class="section-desc fade-up-d2">Web dev tips, AI tutorials, business strategies, and insider insights from 8 years of building digital products.</p>
+</section>
+
+<div class="blog-layout">
+  <div>
+    <div class="blog-grid" style="padding:0 0 3rem">
+      <div class="blog-card blog-featured reveal">
+        <div class="blog-thumb"><div class="blog-thumb-text">AI</div><span class="blog-cat-badge">AI</span></div>
+        <div class="blog-info">
+          <div class="blog-meta"><span class="blog-date">DEC 2024</span><span class="blog-read">8 MIN READ</span></div>
+          <h2 class="blog-title">HOW TO ADD GEMINI AI TO ANY WEBSITE IN UNDER AN HOUR</h2>
+          <p class="blog-excerpt">Step-by-step guide to integrating Google's Gemini API into your existing website. We cover model selection, prompt engineering, and building fallback chains so your AI never goes down.</p>
+          <a href="#" class="blog-link">Read Article →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-thumb"><div class="blog-thumb-text">FB</div><span class="blog-cat-badge">Firebase</span></div>
+        <div class="blog-info">
+          <div class="blog-meta"><span class="blog-date">NOV 2024</span><span class="blog-read">6 MIN READ</span></div>
+          <h3 class="blog-title">FIREBASE FREE TIER: EVERYTHING YOU CAN BUILD FOR $0</h3>
+          <p class="blog-excerpt">The Firebase free tier is criminally underrated. Here's exactly what you get and how we use it to build full-scale production apps at zero hosting cost.</p>
+          <a href="#" class="blog-link">Read Article →</a>
+        </div>
+      </div>
+
+      <div class="blog-card reveal">
+        <div class="blog-thumb"><div class="blog-thumb-text">SHOP</div><span class="blog-cat-badge">E-Commerce</span></div>
+        <div class="blog-info">
+          <div class="blog-meta"><span class="blog-date">OCT 2024</span><span class="blog-read">5 MIN READ</span></div>
+          <h3 class="blog-title">WHY YOUR ECOMMERCE STORE NEEDS WHATSAPP (NOT JUST EMAIL)</h3>
+          <p class="blog-excerpt">WhatsApp open rates are 98%. Email open rates are 20%. We break down exactly how to set up WhatsApp order notifications using CallMeBot for free.</p>
+          <a href="#" class="blog-link">Read Article →</a>
+        </div>
+      </div>
+
+      <div class="blog-card reveal">
+        <div class="blog-thumb"><div class="blog-thumb-text">SAAS</div><span class="blog-cat-badge">SaaS</span></div>
+        <div class="blog-info">
+          <div class="blog-meta"><span class="blog-date">SEP 2024</span><span class="blog-read">7 MIN READ</span></div>
+          <h3 class="blog-title">BUILDING A SAAS PRODUCT WITH $0 INFRASTRUCTURE COST</h3>
+          <p class="blog-excerpt">Firebase Auth + Firestore + Vercel + Gemini = a full SaaS platform with zero monthly infrastructure cost. Here's how we architect it.</p>
+          <a href="#" class="blog-link">Read Article →</a>
+        </div>
+      </div>
+
+      <div class="blog-card reveal">
+        <div class="blog-thumb"><div class="blog-thumb-text">UX</div><span class="blog-cat-badge">Design</span></div>
+        <div class="blog-info">
+          <div class="blog-meta"><span class="blog-date">AUG 2024</span><span class="blog-read">4 MIN READ</span></div>
+          <h3 class="blog-title">THE 5 DESIGN RULES THAT SEPARATE PREMIUM FROM AVERAGE</h3>
+          <p class="blog-excerpt">Typography, whitespace, motion, color discipline, and consistency. The five rules we follow on every single project — and why they matter.</p>
+          <a href="#" class="blog-link">Read Article →</a>
+        </div>
+      </div>
+
+      <div class="blog-card reveal">
+        <div class="blog-thumb"><div class="blog-thumb-text">RT</div><span class="blog-cat-badge">Firebase</span></div>
+        <div class="blog-info">
+          <div class="blog-meta"><span class="blog-date">JUL 2024</span><span class="blog-read">9 MIN READ</span></div>
+          <h3 class="blog-title">FIREBASE REALTIME DB vs FIRESTORE: WHICH ONE TO CHOOSE</h3>
+          <p class="blog-excerpt">We've built production apps on both. Here's the definitive guide on which database to choose based on your use case — with real performance numbers.</p>
+          <a href="#" class="blog-link">Read Article →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-sidebar reveal">
+    <div class="sidebar-card">
+      <h4>Categories</h4>
+      <a href="#" class="cat-link">AI Integration <span>8</span></a>
+      <a href="#" class="cat-link">Firebase <span>12</span></a>
+      <a href="#" class="cat-link">E-Commerce <span>6</span></a>
+      <a href="#" class="cat-link">SaaS Development <span>9</span></a>
+      <a href="#" class="cat-link">UI/UX Design <span>7</span></a>
+      <a href="#" class="cat-link">Business Tips <span>5</span></a>
+    </div>
+    <div class="sidebar-card">
+      <h4>Latest News</h4>
+      <div class="news-item"><div class="news-item-title">Gemini 2.0 Flash Released</div><div class="news-item-date">DEC 2024</div></div>
+      <div class="news-item"><div class="news-item-title">Firebase Gen 2 Functions Launch</div><div class="news-item-date">NOV 2024</div></div>
+      <div class="news-item"><div class="news-item-title">Vercel Updates Edge Runtime</div><div class="news-item-date">OCT 2024</div></div>
+    </div>
+    <div class="sidebar-card" style="background:rgba(201,168,76,0.08);border-color:var(--gold-dim)">
+      <h4>Ready to Build?</h4>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem">Stop reading about web development. Let us build yours — starting from $70.</p>
+      <a href="contact.html" class="btn btn-gold" style="width:100%;justify-content:center;font-size:0.65rem">Get a Free Quote →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">AUG<span>WEB</span></a><p>Building exceptional digital experiences since 2016.</p><br><div class="social-links"><a href="https://wa.me/918327641735">💬</a><a href="mailto:contact.augx@gmail.com">✉</a></div></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">E-Commerce</a></li><li><a href="services.html">SaaS Apps</a></li><li><a href="services.html">AI Integration</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/918327641735">+91 8327641735</a></li><li><a href="mailto:contact.augx@gmail.com">contact.augx@gmail.com</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2024 <span>AugWeb</span> — Since <span>2016</span></div><div style="color:var(--gold-dim)">BUILT TO DOMINATE</div><a href="contact.html" style="color:var(--gold);text-decoration:none;font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px">START A PROJECT →</a></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

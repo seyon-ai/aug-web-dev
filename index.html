@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AugWeb — Build Websites That Dominate | Since 2016</title>
+  <meta name="description" content="Premium web development agency. E-commerce, SaaS, AI-powered apps. Starting from $70. Since 2016.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+    }
+    .hero-grid-lines {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at center, black 30%, transparent 100%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border: 1px solid var(--gold-dim);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse-gold 2s infinite;
+    }
+    .hero-badge span {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 12vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero-title .line2 {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201,168,76,0.5);
+    }
+    .hero-title .line3 { color: var(--gold); }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 1.8rem 0 2.5rem;
+      line-height: 1.8;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .hero-price-badge {
+      position: absolute;
+      right: 5%; top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      text-align: center;
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero-price-badge .circle {
+      width: 180px; height: 180px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(201,168,76,0.05);
+      backdrop-filter: blur(10px);
+    }
+    .hero-price-badge .from {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+    }
+    .hero-price-badge .price {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .hero-price-badge .only {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--gold-dim);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem; left: 5%;
+      display: flex; align-items: center; gap: 12px;
+      z-index: 1;
+      animation: fadeIn 1s 1s ease both;
+    }
+    .hero-scroll span {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 50px; height: 1px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: var(--gold);
+      animation: lineGrow 2s ease infinite;
+    }
+
+    /* ===== TICKER ===== */
+    .ticker-section { margin: 0; }
+
+    /* ===== INTRO ===== */
+    .intro {
+      padding: 8rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .intro-visual {
+      position: relative;
+    }
+    .intro-big-number {
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 15vw, 14rem);
+      color: transparent;
+      -webkit-text-stroke: 1px var(--border);
+      line-height: 1;
+      letter-spacing: 4px;
+    }
+    .intro-card-overlay {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 280px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+    .intro-card-overlay .label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .intro-card-overlay p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ===== STATS ===== */
+    .stats {
+      padding: 5rem 5%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .stat-item { text-align: center; padding: 1.5rem; }
+    .stat-item .stat-number { display: block; }
+
+    /* ===== SERVICES PREVIEW ===== */
+    .services-prev {
+      padding: 8rem 5%;
+    }
+    .services-prev-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+    .service-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+    .svc-card {
+      background: var(--card);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.4s;
+      cursor: none;
+    }
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .svc-card:hover::before { opacity: 1; }
+    .svc-card:hover { border-color: var(--gold-dim); transform: translateY(-6px); }
+    .svc-icon {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .svc-num {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: rgba(201,168,76,0.06);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .svc-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.8rem;
+    }
+    .svc-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+    .svc-arrow {
+      margin-top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .svc-card:hover .svc-arrow { color: var(--gold); }
+
+    /* ===== WHY US ===== */
+    .why {
+      padding: 8rem 5%;
+      background: var(--deep);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .why-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s;
+    }
+    .why-item:hover { border-color: var(--gold-dim); }
+    .why-item-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--gold-dim);
+      letter-spacing: 2px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .why-item h4 {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .why-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+    .why-visual { text-align: center; }
+    .why-big-text {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 8rem);
+      line-height: 1;
+      letter-spacing: 4px;
+    }
+    .why-big-text .l1 { color: transparent; -webkit-text-stroke: 1px var(--border); }
+    .why-big-text .l2 { color: transparent; -webkit-text-stroke: 1px var(--gold-dim); }
+    .why-big-text .l3 { color: var(--gold); }
+    .why-big-text .l4 { color: transparent; -webkit-text-stroke: 1px var(--border); }
+
+    /* ===== PRICING TEASER ===== */
+    .pricing-teaser {
+      padding: 8rem 5%;
+      text-align: center;
+    }
+    .pricing-teaser-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .price-big {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 15vw, 12rem);
+      color: var(--gold);
+      letter-spacing: 4px;
+      line-height: 1;
+    }
+    .price-big span { color: var(--muted); font-size: 0.4em; }
+
+    /* ===== CTA BAND ===== */
+    .cta-band {
+      background: var(--gold);
+      padding: 5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: var(--black);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .cta-band .btn {
+      background: var(--black);
+      color: var(--gold);
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+    .cta-band .btn:hover { color: var(--black); }
+    .cta-band .btn::before { background: var(--white); }
+
+    /* ===== TESTIMONIAL ===== */
+    .testimonials { padding: 8rem 5%; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+    }
+    .testi-card::before {
+      content: '"';
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: var(--gold-dim);
+      position: absolute;
+      top: -1rem; right: 1.5rem;
+      line-height: 1;
+    }
+    .testi-text { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .testi-author {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .testi-avatar {
+      width: 42px; height: 42px;
+      background: var(--gold-dim);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--black);
+    }
+    .testi-name { font-weight: 700; font-size: 0.9rem; }
+    .testi-role { font-family: var(--font-mono); font-size: 0.6rem; color: var(--gold); letter-spacing: 2px; }
+    .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+
+    @media (max-width: 1024px) {
+      .intro { grid-template-columns: 1fr; gap: 3rem; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .service-cards { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .hero-price-badge { display: none; }
+    }
+    @media (max-width: 768px) {
+      .services-prev-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .service-cards { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .cta-band { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">AUG<span>WEB</span>
+    <div><span class="since">EST. 2016</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contact.html" class="nav-cta">Get A Site</a></li>
+  </ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-close">✕</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="process.html">Process</a>
+  <a href="team.html">Team</a>
+  <a href="blog.html">Blog</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span>Available for new projects — Since 2016</span>
+    </div>
+    <h1 class="hero-title">
+      <div>WE BUILD</div>
+      <div class="line2">WEBSITES</div>
+      <div class="line3 glitch" data-text="THAT WIN.">THAT WIN.</div>
+    </h1>
+    <p class="hero-sub">From luxury e-commerce to AI-powered SaaS — every pixel engineered to convert, captivate, and crush the competition.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn btn-gold">Start Your Project <span>→</span></a>
+      <a href="portfolio.html" class="btn btn-outline">View Our Work <span>↗</span></a>
+    </div>
+  </div>
+  <div class="hero-price-badge">
+    <div class="circle">
+      <span class="from">STARTING</span>
+      <span class="price">$70</span>
+      <span class="only">ONLY</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-section ticker-wrap">
+  <div class="ticker-inner">
+    <span>E-Commerce</span><span>SaaS Apps</span><span>AI Integration</span><span>Landing Pages</span>
+    <span>Admin Panels</span><span>WhatsApp Bots</span><span>Firebase Apps</span><span>Mobile-First</span>
+    <span>Fast Delivery</span><span>Since 2016</span><span>Starting $70</span><span>100% Custom</span>
+    <span>E-Commerce</span><span>SaaS Apps</span><span>AI Integration</span><span>Landing Pages</span>
+    <span>Admin Panels</span><span>WhatsApp Bots</span><span>Firebase Apps</span><span>Mobile-First</span>
+    <span>Fast Delivery</span><span>Since 2016</span><span>Starting $70</span><span>100% Custom</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item reveal">
+    <span class="stat-number" data-count="150" data-suffix="+">0+</span>
+    <div class="stat-label">Projects Delivered</div>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-number" data-count="8" data-suffix="yr">0yr</span>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-number" data-count="98" data-suffix="%">0%</span>
+    <div class="stat-label">Client Satisfaction</div>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-number" data-count="70" data-suffix="$">0$</span>
+    <div class="stat-label">Starting Price (USD)</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-visual reveal">
+    <div class="intro-big-number">2016</div>
+    <div class="intro-card-overlay">
+      <div class="label">◆ THE STANDARD</div>
+      <p>We don't build websites. We build digital weapons. Every project ships with obsessive attention to performance, design, and conversion.</p>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="section-label">◆ Who We Are</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">BORN TO<br>BUILD <span>DIGITAL</span><br>EMPIRES</h2>
+    <p class="section-desc">Since 2016, AugWeb has been engineering high-performance websites for businesses that refuse to be invisible. We've built everything from basic landing pages to full AI-powered e-commerce platforms.</p>
+    <br><br>
+    <a href="about.html" class="btn btn-outline">Our Story →</a>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-prev">
+  <div class="services-prev-header">
+    <div>
+      <div class="section-label reveal">◆ What We Build</div>
+      <div class="gold-line reveal"></div>
+      <h2 class="section-title reveal">ALL TYPES.<br><span>ANY SCALE.</span></h2>
+    </div>
+    <a href="services.html" class="btn btn-outline reveal">All Services →</a>
+  </div>
+  <div class="service-cards">
+    <div class="svc-card reveal">
+      <span class="svc-num">01</span>
+      <span class="svc-icon">🛒</span>
+      <h3>E-COMMERCE</h3>
+      <p>Full-featured online stores with payment gateways, order tracking, WhatsApp notifications, and admin dashboards.</p>
+      <a href="services.html" class="svc-arrow">Explore → </a>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">02</span>
+      <span class="svc-icon">⚡</span>
+      <h3>SAAS APPS</h3>
+      <p>Cloud-based web applications with authentication, real-time databases, user dashboards, and subscription systems.</p>
+      <a href="services.html" class="svc-arrow">Explore → </a>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">03</span>
+      <span class="svc-icon">🤖</span>
+      <h3>AI INTEGRATION</h3>
+      <p>Inject AI power into any website — product generators, chatbots, automation panels, content tools using Gemini & more.</p>
+      <a href="services.html" class="svc-arrow">Explore → </a>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">04</span>
+      <span class="svc-icon">🎯</span>
+      <h3>LANDING PAGES</h3>
+      <p>Conversion-engineered landing pages with persuasive copy architecture, animations, and lead capture systems.</p>
+      <a href="services.html" class="svc-arrow">Explore → </a>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">05</span>
+      <span class="svc-icon">💼</span>
+      <h3>PORTFOLIOS</h3>
+      <p>Premium personal or agency portfolios that make clients stop scrolling and start calling.</p>
+      <a href="services.html" class="svc-arrow">Explore → </a>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">06</span>
+      <span class="svc-icon">📱</span>
+      <h3>MOBILE APPS</h3>
+      <p>Android WebView apps and PWAs — take your web platform to mobile without native app costs.</p>
+      <a href="services.html" class="svc-arrow">Explore → </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-label reveal">◆ Why AugWeb</div>
+  <div class="gold-line reveal"></div>
+  <h2 class="section-title reveal">THE <span>UNFAIR</span><br>ADVANTAGE</h2>
+  <div class="why-grid">
+    <div class="why-list">
+      <div class="why-item reveal">
+        <div class="why-item-num">01</div>
+        <div>
+          <h4>Full-Stack Mastery</h4>
+          <p>Frontend finesse + backend power. Firebase, real-time databases, APIs — we handle every layer from pixel to server.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-item-num">02</div>
+        <div>
+          <h4>AI-First Mindset</h4>
+          <p>We don't just add AI as a gimmick. We architect intelligent automation that genuinely saves your business time and money.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-item-num">03</div>
+        <div>
+          <h4>Built for Real Business</h4>
+          <p>Every website we build ships with admin panels, analytics, notification systems, and the tools you need to actually run a business.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-item-num">04</div>
+        <div>
+          <h4>Starting at Just $70</h4>
+          <p>Premium quality doesn't require a premium price. We keep it lean so you can launch without breaking the bank.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="why-big-text">
+        <div class="l1">FAST</div>
+        <div class="l2">BOLD</div>
+        <div class="l3">REAL</div>
+        <div class="l4">YOURS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING TEASER -->
+<section class="pricing-teaser">
+  <div class="pricing-teaser-inner">
+    <div class="section-label reveal">◆ Pricing</div>
+    <div class="gold-line center reveal"></div>
+    <div class="price-big reveal"><span>FROM</span> $70</div>
+    <p class="section-desc reveal" style="margin:1.5rem auto 2.5rem;text-align:center">Every website is custom-quoted based on your scope. But we start from just $70 — because great design should be accessible.</p>
+    <a href="pricing.html" class="btn btn-gold reveal">See All Packages →</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label reveal">◆ Client Reviews</div>
+  <div class="gold-line reveal"></div>
+  <h2 class="section-title reveal">THEY <span>BEGGED</span><br>US TO BUILD IT</h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">AugWeb built our luxury watch store in under 2 weeks. Complete with AI product generation, WhatsApp notifications, and order tracking. I didn't know a $70 start was possible at this quality level.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div>
+          <div class="testi-name">Rahul M.</div>
+          <div class="testi-role">◆ E-COMMERCE FOUNDER</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Our SaaS platform went live with Firebase auth, a full dashboard, and AI workflow builder. The attention to design detail was insane. Clients think we spent $10k. We didn't.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Sarah K.</div>
+          <div class="testi-role">◆ SAAS FOUNDER</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">The real-time chat platform they built handles thousands of users, has group rooms, DMs, reactions — it rivals features of platforms 100x our budget. AugWeb is the real deal.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Ali T.</div>
+          <div class="testi-role">◆ COMMUNITY PLATFORM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div>
+    <h2>READY TO<br>DOMINATE ONLINE?</h2>
+    <p style="color:rgba(0,0,0,0.6);font-family:var(--font-mono);font-size:0.75rem;letter-spacing:2px;margin-top:0.5rem">YOUR COMPETITORS ALREADY HAVE A WEBSITE. DO SOMETHING ABOUT IT.</p>
+  </div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap">
+    <a href="contact.html" class="btn" style="background:var(--black);color:var(--gold);clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)">Start Now →</a>
+    <a href="https://wa.me/918327641735" class="btn" style="background:transparent;color:var(--black);border:2px solid var(--black);clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)">WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">AUG<span>WEB</span></a>
+      <p>Building exceptional digital experiences since 2016. Every website is a weapon — crafted to dominate your market.</p>
+      <br>
+      <div class="social-links">
+        <a href="https://wa.me/918327641735">💬</a>
+        <a href="mailto:contact.augx@gmail.com">✉</a>
+        <a href="#">◈</a>
+        <a href="#">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="process.html">Process</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">E-Commerce</a></li>
+        <li><a href="services.html">SaaS Apps</a></li>
+        <li><a href="services.html">AI Integration</a></li>
+        <li><a href="services.html">Landing Pages</a></li>
+        <li><a href="services.html">Portfolios</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/918327641735">+91 8327641735</a></li>
+        <li><a href="mailto:contact.augx@gmail.com">contact.augx@gmail.com</a></li>
+        <li><a href="pricing.html">From $70 Only</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Get A Quote</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 <span>AugWeb</span> — All Rights Reserved. Since <span>2016</span>.</div>
+    <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--gold-dim)">BUILT TO DOMINATE</div>
+    <div><a href="contact.html" style="color:var(--gold);text-decoration:none;font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px">START A PROJECT →</a></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

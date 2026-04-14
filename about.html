@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — AugWeb | Since 2016</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .timeline { padding: 6rem 5%; }
+    .timeline-inner { max-width: 800px; margin: 3rem auto 0; position: relative; }
+    .timeline-inner::before {
+      content: '';
+      position: absolute;
+      left: 24px; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .t-item {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .t-dot {
+      width: 50px; height: 50px;
+      background: var(--card);
+      border: 1px solid var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .t-content h4 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .t-content p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    .values { padding: 6rem 5%; background: var(--deep); }
+    .val-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .val-card { background: var(--card); border: 1px solid var(--border); padding: 2.5rem; transition: all 0.3s; }
+    .val-card:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
+    .val-icon { font-size: 2.2rem; margin-bottom: 1.2rem; display: block; }
+    .val-card h3 { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 0.8rem; }
+    .val-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    .about-split {
+      padding: 8rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-img-mock {
+      background: var(--card);
+      border: 1px solid var(--border);
+      aspect-ratio: 4/5;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-mock::before {
+      content: 'AUG\AWEB';
+      font-family: var(--font-display);
+      font-size: 8rem;
+      color: rgba(201,168,76,0.05);
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%) rotate(-20deg);
+      white-space: nowrap;
+      letter-spacing: 4px;
+    }
+    .img-tag {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem;
+      background: var(--gold);
+      color: var(--black);
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    .about-skills { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .skill-row label { display: flex; justify-content: space-between; margin-bottom: 6px; font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 2px; }
+    @media(max-width:768px){.about-split,.val-grid{grid-template-columns:1fr;}.about-split{gap:3rem;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">AUG<span>WEB</span><div><span class="since">EST. 2016</span></div></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="process.html">Process</a></li><li><a href="team.html">Team</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html" class="nav-cta">Get A Site</a></li>
+  </ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-close">✕</button><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="process.html">Process</a><a href="team.html">Team</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+
+<section class="page-hero" data-text="ABOUT">
+  <div class="section-label fade-up">◆ Our Story</div>
+  <div class="gold-line fade-up-d1"></div>
+  <h1 class="section-title fade-up-d1">EIGHT YEARS OF<br>BUILDING <span>DIGITAL</span><br>EXCELLENCE</h1>
+  <p class="section-desc fade-up-d2">We started with one mission: make premium web development accessible to everyone. Since 2016, we've stayed true to that promise — and then some.</p>
+</section>
+
+<div class="ticker-wrap"><div class="ticker-inner"><span>Passion</span><span>Precision</span><span>Performance</span><span>Speed</span><span>Innovation</span><span>Quality</span><span>Results</span><span>Since 2016</span><span>Passion</span><span>Precision</span><span>Performance</span><span>Speed</span><span>Innovation</span><span>Quality</span><span>Results</span><span>Since 2016</span></div></div>
+
+<section class="about-split">
+  <div class="about-img-mock reveal"><div class="img-tag">◆ AUGWEB DEV STUDIO</div></div>
+  <div class="reveal">
+    <div class="section-label">◆ The Origin</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">WE STARTED<br><span>SMALL.</span><br>WE BUILD BIG.</h2>
+    <p class="section-desc">What began as a one-person operation building basic business sites has evolved into a full-stack powerhouse. We now architect platforms that power real businesses — complete with AI automation, real-time databases, payment systems, and mobile apps.</p>
+    <br><br>
+    <p class="section-desc">Our philosophy is simple: no client is too small. No dream is too big. Starting at just $70, we believe every business deserves a world-class digital presence.</p>
+    <br>
+    <div class="about-skills">
+      <div class="skill-row"><label><span>Frontend</span><span>98%</span></label><div class="progress-bar"><div class="progress-fill" style="width:98%"></div></div></div>
+      <div class="skill-row"><label><span>Firebase / Backend</span><span>95%</span></label><div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div></div>
+      <div class="skill-row"><label><span>AI Integration</span><span>92%</span></label><div class="progress-bar"><div class="progress-fill" style="width:92%"></div></div></div>
+      <div class="skill-row"><label><span>UI/UX Design</span><span>96%</span></label><div class="progress-bar"><div class="progress-fill" style="width:96%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline">
+  <div class="section-label reveal">◆ Journey</div>
+  <div class="gold-line reveal"></div>
+  <h2 class="section-title reveal">THE <span>TIMELINE</span></h2>
+  <div class="timeline-inner">
+    <div class="t-item reveal"><div class="t-dot">2016</div><div class="t-content"><h4>THE BEGINNING</h4><p>AugWeb launches with a focus on clean, fast landing pages and small business websites. Quality over quantity from day one.</p></div></div>
+    <div class="t-item reveal"><div class="t-dot">2018</div><div class="t-content"><h4>GOING FULL-STACK</h4><p>Expanded into backend development, Firebase integrations, and dynamic web apps. First e-commerce platform delivered.</p></div></div>
+    <div class="t-item reveal"><div class="t-dot">2020</div><div class="t-content"><h4>SCALING UP</h4><p>Built first SaaS platform and real-time chat application. Mastered complex database architectures and user authentication systems.</p></div></div>
+    <div class="t-item reveal"><div class="t-dot">2022</div><div class="t-content"><h4>AI ERA BEGINS</h4><p>Integrated AI APIs into production websites for the first time. Built AI-powered product generators and automation dashboards.</p></div></div>
+    <div class="t-item reveal"><div class="t-dot">2024</div><div class="t-content"><h4>FULL ECOSYSTEM</h4><p>Now delivering complete digital ecosystems — web + mobile + AI + notifications + payment — under one roof, starting at $70.</p></div></div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="section-label reveal">◆ Core Values</div>
+  <div class="gold-line reveal"></div>
+  <h2 class="section-title reveal">WHAT WE<br><span>STAND FOR</span></h2>
+  <div class="val-grid">
+    <div class="val-card reveal"><span class="val-icon">⚡</span><h3>SPEED</h3><p>Fast websites. Fast delivery. Fast communication. We respect your time as much as we respect ours.</p></div>
+    <div class="val-card reveal"><span class="val-icon">🎯</span><h3>PRECISION</h3><p>Every pixel placed with purpose. Every line of code written with intent. Sloppy work has no home here.</p></div>
+    <div class="val-card reveal"><span class="val-icon">🔥</span><h3>OBSESSION</h3><p>We don't stop at good enough. We iterate until it's exceptional. Your project gets our full obsessive attention.</p></div>
+    <div class="val-card reveal"><span class="val-icon">🌍</span><h3>ACCESSIBILITY</h3><p>Premium development shouldn't be exclusive to big budgets. We make it possible for every business to compete.</p></div>
+    <div class="val-card reveal"><span class="val-icon">🤝</span><h3>TRANSPARENCY</h3><p>No hidden costs. No confusing jargon. You know exactly what you're getting, what it costs, and when it ships.</p></div>
+    <div class="val-card reveal"><span class="val-icon">🚀</span><h3>GROWTH</h3><p>We build for where you're going, not just where you are. Scalable architecture that grows with your business.</p></div>
+  </div>
+</section>
+
+<section style="padding:6rem 5%;text-align:center">
+  <div class="section-label reveal">◆ The Numbers</div>
+  <div class="gold-line center reveal"></div>
+  <h2 class="section-title reveal">PROOF IN<br><span>PERFORMANCE</span></h2>
+  <div class="stats" style="margin-top:3rem;border:1px solid var(--border)">
+    <div class="stat-item reveal"><span class="stat-number" data-count="150" data-suffix="+">0+</span><div class="stat-label">Projects Delivered</div></div>
+    <div class="stat-item reveal"><span class="stat-number" data-count="8" data-suffix="yr">0yr</span><div class="stat-label">Years Experience</div></div>
+    <div class="stat-item reveal"><span class="stat-number" data-count="98" data-suffix="%">0%</span><div class="stat-label">Client Satisfaction</div></div>
+    <div class="stat-item reveal"><span class="stat-number" data-count="12">0</span><div class="stat-label">Tech Stacks Mastered</div></div>
+  </div>
+</section>
+
+<section class="cta-band" style="background:var(--gold);padding:5rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem">
+  <div><h2 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,4rem);color:var(--black);letter-spacing:2px;line-height:1">WORK WITH US.<br>WIN ONLINE.</h2></div>
+  <a href="contact.html" class="btn" style="background:var(--black);color:var(--gold);clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)">Start Your Project →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">AUG<span>WEB</span></a><p>Building exceptional digital experiences since 2016.</p><br><div class="social-links"><a href="https://wa.me/918327641735">💬</a><a href="mailto:contact.augx@gmail.com">✉</a></div></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">E-Commerce</a></li><li><a href="services.html">SaaS Apps</a></li><li><a href="services.html">AI Integration</a></li><li><a href="services.html">Landing Pages</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/918327641735">+91 8327641735</a></li><li><a href="mailto:contact.augx@gmail.com">contact.augx@gmail.com</a></li><li><a href="contact.html">Get A Quote</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2024 <span>AugWeb</span> — Since <span>2016</span></div><div style="color:var(--gold-dim)">BUILT TO DOMINATE</div><a href="contact.html" style="color:var(--gold);text-decoration:none;font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px">START A PROJECT →</a></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — AugWeb | All Types of Websites</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .services-hero { padding: 160px 5% 80px; }
+    .full-services { padding: 6rem 5%; }
+    .svc-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .svc-row:last-child { border-bottom: none; }
+    .svc-row-left { position: sticky; top: 100px; }
+    .svc-row-num {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: rgba(201,168,76,0.08);
+      letter-spacing: 4px;
+      line-height: 1;
+      margin-bottom: -1rem;
+    }
+    .svc-row-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: 2px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .svc-row-price {
+      display: inline-block;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--gold-dim);
+      padding: 6px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+    .svc-row-right {}
+    .svc-row-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+    .features-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 2rem; }
+    .feat { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--white); }
+    .feat::before { content: '◆'; color: var(--gold); font-size: 0.5rem; margin-top: 5px; flex-shrink: 0; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      color: var(--muted);
+    }
+    .addons { padding: 6rem 5%; background: var(--deep); }
+    .addon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 3rem; background: var(--border); }
+    .addon-card { background: var(--card); padding: 2rem; text-align: center; }
+    .addon-card .icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .addon-card h4 { font-family: var(--font-display); font-size: 1rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+    .addon-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+    @media(max-width:1024px){.svc-row{grid-template-columns:1fr;gap:2rem;}.svc-row-left{position:static;}.addon-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:768px){.features-list{grid-template-columns:1fr;}.addon-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">AUG<span>WEB</span><div><span class="since">EST. 2016</span></div></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="process.html">Process</a></li><li><a href="team.html">Team</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html" class="nav-cta">Get A Site</a></li></ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-close">✕</button><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="process.html">Process</a><a href="team.html">Team</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+
+<section class="services-hero page-hero" data-text="SERVICES">
+  <div class="section-label fade-up">◆ What We Build</div>
+  <div class="gold-line fade-up-d1"></div>
+  <h1 class="section-title fade-up-d1">ALL TYPES.<br>ANY SCALE.<br><span>EVERY GOAL.</span></h1>
+  <p class="section-desc fade-up-d2">From a $70 landing page to a full AI-powered SaaS platform — we build every type of website with the same obsessive quality standard.</p>
+</section>
+
+<div class="ticker-wrap"><div class="ticker-inner"><span>E-Commerce</span><span>SaaS</span><span>AI Apps</span><span>Landing Pages</span><span>Portfolios</span><span>Blogs</span><span>Real-Time Apps</span><span>Admin Panels</span><span>Chat Apps</span><span>Mobile WebViews</span><span>E-Commerce</span><span>SaaS</span><span>AI Apps</span><span>Landing Pages</span><span>Portfolios</span><span>Blogs</span><span>Real-Time Apps</span><span>Admin Panels</span><span>Chat Apps</span><span>Mobile WebViews</span></div></div>
+
+<section class="full-services">
+  <div class="svc-row">
+    <div class="svc-row-left reveal">
+      <div class="svc-row-num">01</div>
+      <h2 class="svc-row-title">E-COMMERCE<br>STORES</h2>
+      <div class="svc-row-price">FROM $120</div>
+    </div>
+    <div class="svc-row-right reveal">
+      <p class="svc-row-desc">Full-featured online stores built to sell. We don't just make it look good — we engineer every element for conversion. Payment gateways, real-time order tracking, automated notifications, and admin dashboards that give you full control.</p>
+      <div class="features-list">
+        <div class="feat">Product catalog with filtering</div>
+        <div class="feat">Cart & secure checkout</div>
+        <div class="feat">COD & card payment support</div>
+        <div class="feat">Order tracking timeline</div>
+        <div class="feat">WhatsApp order notifications</div>
+        <div class="feat">SMS alerts (Fast2SMS)</div>
+        <div class="feat">Admin panel & inventory</div>
+        <div class="feat">AI product listing generator</div>
+        <div class="feat">Mobile-responsive design</div>
+        <div class="feat">Firebase real-time backend</div>
+        <div class="feat">Image hosting (ImgBB/Cloud)</div>
+        <div class="feat">Android WebView app (add-on)</div>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">Firebase</span><span class="tech-tag">Firestore</span><span class="tech-tag">Vanilla JS</span><span class="tech-tag">Gemini AI</span><span class="tech-tag">Vercel</span><span class="tech-tag">WhatsApp API</span>
+      </div>
+      <br><br>
+      <a href="contact.html" class="btn btn-gold">Get E-Commerce Quote →</a>
+    </div>
+  </div>
+
+  <div class="svc-row">
+    <div class="svc-row-left reveal">
+      <div class="svc-row-num">02</div>
+      <h2 class="svc-row-title">SAAS<br>PLATFORMS</h2>
+      <div class="svc-row-price">FROM $200</div>
+    </div>
+    <div class="svc-row-right reveal">
+      <p class="svc-row-desc">Cloud-based web applications that users sign up for and pay to use. We architect the authentication, database, dashboard, and feature set that makes your SaaS idea into a real product people love.</p>
+      <div class="features-list">
+        <div class="feat">Firebase Auth (email/Google)</div>
+        <div class="feat">User dashboard & profile</div>
+        <div class="feat">Subscription tiers & limits</div>
+        <div class="feat">Real-time data sync</div>
+        <div class="feat">AI-powered core features</div>
+        <div class="feat">Workflow builder (drag-drop)</div>
+        <div class="feat">API integrations</div>
+        <div class="feat">Admin analytics panel</div>
+        <div class="feat">Multi-page architecture</div>
+        <div class="feat">GitHub Pages / Vercel deploy</div>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">Firebase</span><span class="tech-tag">Gemini API</span><span class="tech-tag">DeepSeek</span><span class="tech-tag">Auth</span><span class="tech-tag">Firestore</span>
+      </div>
+      <br><br>
+      <a href="contact.html" class="btn btn-gold">Get SaaS Quote →</a>
+    </div>
+  </div>
+
+  <div class="svc-row">
+    <div class="svc-row-left reveal">
+      <div class="svc-row-num">03</div>
+      <h2 class="svc-row-title">AI<br>INTEGRATION</h2>
+      <div class="svc-row-price">FROM $100</div>
+    </div>
+    <div class="svc-row-right reveal">
+      <p class="svc-row-desc">Already have a website but want AI superpowers? We inject intelligent automation into existing platforms or build AI-first tools from scratch — chatbots, content generators, product writers, and more.</p>
+      <div class="features-list">
+        <div class="feat">Gemini API integration</div>
+        <div class="feat">AI chatbot for your site</div>
+        <div class="feat">Product/content generators</div>
+        <div class="feat">Automation dashboards</div>
+        <div class="feat">Prompt engineering</div>
+        <div class="feat">Fallback AI chains</div>
+        <div class="feat">Structured JSON outputs</div>
+        <div class="feat">Multi-model support</div>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">Gemini</span><span class="tech-tag">Claude API</span><span class="tech-tag">DeepSeek</span><span class="tech-tag">REST APIs</span>
+      </div>
+      <br><br>
+      <a href="contact.html" class="btn btn-gold">Add AI to Your Site →</a>
+    </div>
+  </div>
+
+  <div class="svc-row">
+    <div class="svc-row-left reveal">
+      <div class="svc-row-num">04</div>
+      <h2 class="svc-row-title">LANDING<br>PAGES</h2>
+      <div class="svc-row-price">FROM $70</div>
+    </div>
+    <div class="svc-row-right reveal">
+      <p class="svc-row-desc">Single-page powerhouses built to convert visitors into customers. Every section strategically placed. Every animation purposeful. Every CTA engineered to drive action.</p>
+      <div class="features-list">
+        <div class="feat">Conversion-optimized layout</div>
+        <div class="feat">Custom animations & effects</div>
+        <div class="feat">Lead capture forms</div>
+        <div class="feat">WhatsApp/Email integration</div>
+        <div class="feat">Mobile-first design</div>
+        <div class="feat">Fast load times</div>
+        <div class="feat">SEO optimized</div>
+        <div class="feat">Vercel/Netlify deploy</div>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">HTML/CSS</span><span class="tech-tag">Vanilla JS</span><span class="tech-tag">Vercel</span><span class="tech-tag">FormSpree</span>
+      </div>
+      <br><br>
+      <a href="contact.html" class="btn btn-gold">Get Landing Page →</a>
+    </div>
+  </div>
+
+  <div class="svc-row">
+    <div class="svc-row-left reveal">
+      <div class="svc-row-num">05</div>
+      <h2 class="svc-row-title">REAL-TIME<br>PLATFORMS</h2>
+      <div class="svc-row-price">FROM $180</div>
+    </div>
+    <div class="svc-row-right reveal">
+      <p class="svc-row-desc">Chat apps, community platforms, live collaboration tools — we build real-time experiences using Firebase Realtime Database and Firestore that handle thousands of concurrent users.</p>
+      <div class="features-list">
+        <div class="feat">Global chat rooms</div>
+        <div class="feat">Direct messaging (DMs)</div>
+        <div class="feat">Friend requests & follows</div>
+        <div class="feat">Typing indicators</div>
+        <div class="feat">Emoji reactions</div>
+        <div class="feat">Reply quoting</div>
+        <div class="feat">Presence & online panel</div>
+        <div class="feat">Anonymous or auth login</div>
+        <div class="feat">Message auto-purge</div>
+        <div class="feat">Media uploads (Cloudinary)</div>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">Firebase RTDB</span><span class="tech-tag">Firestore</span><span class="tech-tag">Cloudinary</span><span class="tech-tag">Anon Auth</span>
+      </div>
+      <br><br>
+      <a href="contact.html" class="btn btn-gold">Build Real-Time App →</a>
+    </div>
+  </div>
+
+  <div class="svc-row">
+    <div class="svc-row-left reveal">
+      <div class="svc-row-num">06</div>
+      <h2 class="svc-row-title">PORTFOLIOS<br>& BLOGS</h2>
+      <div class="svc-row-price">FROM $70</div>
+    </div>
+    <div class="svc-row-right reveal">
+      <p class="svc-row-desc">Stand out from the crowd with a portfolio that makes clients stop scrolling. Or launch a blog platform that grows your authority and drives organic traffic.</p>
+      <div class="features-list">
+        <div class="feat">Custom luxury design</div>
+        <div class="feat">Animated project showcases</div>
+        <div class="feat">Contact / inquiry forms</div>
+        <div class="feat">Blog with CMS (optional)</div>
+        <div class="feat">SEO & meta tags</div>
+        <div class="feat">Social links & sharing</div>
+        <div class="feat">Fast performance</div>
+        <div class="feat">Custom domain ready</div>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">Firebase</span><span class="tech-tag">Vercel</span><span class="tech-tag">GitHub Pages</span>
+      </div>
+      <br><br>
+      <a href="contact.html" class="btn btn-gold">Get Your Portfolio →</a>
+    </div>
+  </div>
+</section>
+
+<section class="addons">
+  <div class="section-label reveal">◆ Power-Ups</div>
+  <div class="gold-line reveal"></div>
+  <h2 class="section-title reveal">ADD-ON<br><span>FEATURES</span></h2>
+  <div class="addon-grid">
+    <div class="addon-card reveal"><div class="icon">📱</div><h4>ANDROID APP</h4><p>WebView wrapper that puts your website on the Play Store.</p></div>
+    <div class="addon-card reveal"><div class="icon">💬</div><h4>WHATSAPP BOT</h4><p>Automated WhatsApp notifications for orders, signups, and more.</p></div>
+    <div class="addon-card reveal"><div class="icon">🔐</div><h4>AUTH SYSTEM</h4><p>Firebase Authentication — email, Google, and anonymous sign-in.</p></div>
+    <div class="addon-card reveal"><div class="icon">📊</div><h4>ADMIN PANEL</h4><p>Full dashboard to manage your content, users, and orders.</p></div>
+    <div class="addon-card reveal"><div class="icon">🤖</div><h4>AI CHATBOT</h4><p>Gemini-powered chatbot trained on your business information.</p></div>
+    <div class="addon-card reveal"><div class="icon">📧</div><h4>EMAIL/SMS ALERTS</h4><p>Automated transactional emails and SMS via Fast2SMS.</p></div>
+    <div class="addon-card reveal"><div class="icon">☁️</div><h4>IMAGE HOSTING</h4><p>Cloudinary or ImgBB setup for fast, scalable media storage.</p></div>
+    <div class="addon-card reveal"><div class="icon">🚀</div><h4>DEPLOYMENT</h4><p>Full Vercel or GitHub Pages deployment with custom domain setup.</p></div>
+  </div>
+</section>
+
+<section style="padding:6rem 5%;text-align:center;background:var(--black)">
+  <h2 class="section-title reveal">DON'T SEE<br>WHAT YOU <span>NEED?</span></h2>
+  <p class="section-desc reveal" style="margin:1rem auto 2.5rem;text-align:center">Tell us your idea. If it's buildable on the web, we'll build it.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap" class="reveal">
+    <a href="contact.html" class="btn btn-gold">Describe Your Project →</a>
+    <a href="https://wa.me/918327641735" class="btn btn-outline">WhatsApp Us Now</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">AUG<span>WEB</span></a><p>Building exceptional digital experiences since 2016.</p><br><div class="social-links"><a href="https://wa.me/918327641735">💬</a><a href="mailto:contact.augx@gmail.com">✉</a></div></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">E-Commerce</a></li><li><a href="services.html">SaaS Apps</a></li><li><a href="services.html">AI Integration</a></li><li><a href="services.html">Landing Pages</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/918327641735">+91 8327641735</a></li><li><a href="mailto:contact.augx@gmail.com">contact.augx@gmail.com</a></li><li><a href="contact.html">Get A Quote</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2024 <span>AugWeb</span> — Since <span>2016</span></div><div style="color:var(--gold-dim)">BUILT TO DOMINATE</div><a href="contact.html" style="color:var(--gold);text-decoration:none;font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px">START A PROJECT →</a></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

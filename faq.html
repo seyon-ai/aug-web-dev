@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ — AugWeb | Everything You Need to Know</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .faq-section { padding: 4rem 5% 6rem; }
+    .faq-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 5rem; margin-top: 3rem; }
+    .faq-categories { display: flex; flex-direction: column; gap: 3rem; }
+    .faq-cat-title { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--gold-dim); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.2rem 0;
+      cursor: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--white);
+      transition: color 0.3s;
+    }
+    .faq-question:hover { color: var(--gold); }
+    .faq-question .icon {
+      width: 24px; height: 24px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .faq-item.open .faq-question .icon { transform: rotate(45deg); background: var(--gold); color: var(--black); }
+    .faq-answer {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.8;
+      padding-bottom: 1.2rem;
+      display: none;
+    }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-sidebar { position: sticky; top: 100px; }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-card h4 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 2px; margin-bottom: 1rem; }
+    .contact-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .quick-links { background: var(--card); border: 1px solid var(--border); padding: 2rem; }
+    .quick-links h4 { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 1.2rem; }
+    .ql { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.3s; display: flex; justify-content: space-between; align-items: center; }
+    .ql:last-child { border-bottom: none; }
+    .ql:hover { color: var(--white); }
+    .ql span { color: var(--gold); font-size: 0.7rem; }
+    @media(max-width:1024px){.faq-layout{grid-template-columns:1fr;}.faq-sidebar{position:static;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">AUG<span>WEB</span><div><span class="since">EST. 2016</span></div></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="process.html">Process</a></li><li><a href="team.html">Team</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html" class="nav-cta">Get A Site</a></li></ul>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-close">✕</button><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="process.html">Process</a><a href="team.html">Team</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+
+<section class="page-hero" data-text="FAQ">
+  <div class="section-label fade-up">◆ FAQ</div>
+  <div class="gold-line fade-up-d1"></div>
+  <h1 class="section-title fade-up-d1">EVERY QUESTION.<br><span>ANSWERED</span><br>HONESTLY.</h1>
+  <p class="section-desc fade-up-d2">No fluff. No corporate speak. Real answers to real questions about working with AugWeb.</p>
+</section>
+
+<section class="faq-section">
+  <div class="faq-layout">
+    <div class="faq-categories">
+
+      <div class="reveal">
+        <div class="faq-cat-title">◆ Pricing & Payments</div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">Why does it start at $70? Is that real? <div class="icon">+</div></div>
+          <div class="faq-answer">Yes, absolutely real. A basic landing page or portfolio — 1–3 pages, mobile-responsive, with contact form and WhatsApp integration — starts at $70. We keep costs lean by using free infrastructure (Vercel, Firebase free tier) and passing that savings to you.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">How do I pay? What payment methods do you accept? <div class="icon">+</div></div>
+          <div class="faq-answer">We accept UPI (India), bank transfer, PayPal, and USDT. Standard split is 50% upfront to begin work, 50% on delivery before final handover. For smaller projects under $100, full payment upfront is preferred.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">Will the final price match the quote? <div class="icon">+</div></div>
+          <div class="faq-answer">Yes. Once we agree on a scope and price, that's it. No surprise invoices. If your requirements expand beyond the original scope during development, we discuss it transparently before any additional work begins.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">Do you offer payment plans? <div class="icon">+</div></div>
+          <div class="faq-answer">For projects above $200, we can split into 3 installments: 40% upfront, 30% at midpoint, 30% on delivery. Contact us to discuss your specific situation.</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="faq-cat-title">◆ Project & Timeline</div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">How long will my website take to build? <div class="icon">+</div></div>
+          <div class="faq-answer">Landing pages: 2–4 days. Multi-page websites with backend: 5–10 days. Full e-commerce or SaaS platforms: 2–4 weeks. Timeline depends on scope complexity and how quickly you provide content (text, images, brand assets).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">What do I need to provide to start? <div class="icon">+</div></div>
+          <div class="faq-answer">At minimum: your business name, what you want the site to do, any brand colors/logos if you have them, and content (text + images) for your pages. Don't have everything yet? That's fine — we can guide you through what's needed.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">How many revisions do I get? <div class="icon">+</div></div>
+          <div class="faq-answer">Launch package: 1 revision round. Dominate package: 3 revision rounds. Godmode package: unlimited revisions. A revision round covers all your feedback collected at once — not individual changes sent one at a time.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">What if I'm not happy with the result? <div class="icon">+</div></div>
+          <div class="faq-answer">We've never had a project where a client was ultimately unhappy — because we communicate continuously throughout. But if something isn't right, we iterate until it is. We don't consider a project done until you're genuinely happy with it.</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="faq-cat-title">◆ Hosting & Ownership</div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">Who hosts the website? Will I pay monthly? <div class="icon">+</div></div>
+          <div class="faq-answer">We deploy on Vercel or GitHub Pages — both are completely free forever for the scale most businesses need. Firebase backend is free tier. Your only recurring cost is your domain ($10–15/year). We do not resell hosting to you.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">Do I own the website and code? <div class="icon">+</div></div>
+          <div class="faq-answer">100%. After final payment, you own everything — the source code, the Firebase project, the Vercel account, the domain. We hand it all over with documentation. No vendor lock-in. No ongoing fees to us.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">Can I update the website myself after it's built? <div class="icon">+</div></div>
+          <div class="faq-answer">Yes. We build websites that are easy to maintain. If you have an admin panel, you can update content yourself. For code-level changes, we provide basic documentation. And if you need ongoing help, we offer maintenance retainers.</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="faq-cat-title">◆ Technical</div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">What tech stack do you use? <div class="icon">+</div></div>
+          <div class="faq-answer">Primary stack: HTML/CSS/Vanilla JavaScript (ES modules), Firebase (Auth + Firestore + Realtime Database), Vercel or GitHub Pages deployment. AI: Gemini API (primary), DeepSeek/Claude (fallback). Media: Cloudinary or ImgBB. Payments: Razorpay/Stripe integration.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">Can you work with React, Vue, or other frameworks? <div class="icon">+</div></div>
+          <div class="faq-answer">Yes. While our default stack is Vanilla JS (which has advantages for speed and simplicity), we can work with React or Vue if your project specifically requires it. This may affect pricing slightly.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">Will my website be fast and SEO-friendly? <div class="icon">+</div></div>
+          <div class="faq-answer">Yes. Every site we build is optimized for performance — minimal dependencies, compressed assets, lazy loading. We also add basic SEO on every project: meta tags, Open Graph, sitemap, and schema markup. Advanced SEO packages are available as add-ons.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleItem(this)">Do you build Android or iOS apps? <div class="icon">+</div></div>
+          <div class="faq-answer">We build Android WebView apps that wrap your website in a native Android shell — deployable to the Play Store. This is an affordable way to have a mobile app presence. We do not build native iOS apps at this time.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="faq-sidebar reveal">
+      <div class="contact-card">
+        <h4>STILL HAVE QUESTIONS?</h4>
+        <p>Can't find your answer? Message us directly on WhatsApp — we respond within hours.</p>
+        <a href="https://wa.me/918327641735" class="btn btn-gold" style="width:100%;justify-content:center">WhatsApp Now →</a>
+        <br><br>
+        <a href="mailto:contact.augx@gmail.com" class="btn btn-outline" style="width:100%;justify-content:center">Email Us →</a>
+      </div>
+      <div class="quick-links">
+        <h4>Quick Links</h4>
+        <a href="pricing.html" class="ql">View Pricing <span>→</span></a>
+        <a href="services.html" class="ql">Our Services <span>→</span></a>
+        <a href="portfolio.html" class="ql">See Our Work <span>→</span></a>
+        <a href="process.html" class="ql">How We Work <span>→</span></a>
+        <a href="contact.html" class="ql">Get A Quote <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:5rem 5%;background:var(--gold);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem">
+  <div><h2 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,4rem);color:var(--black);letter-spacing:2px;line-height:1">READY TO BUILD<br>SOMETHING GREAT?</h2></div>
+  <a href="contact.html" class="btn" style="background:var(--black);color:var(--gold);clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)">Let's Talk →</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">AUG<span>WEB</span></a><p>Building exceptional digital experiences since 2016.</p><br><div class="social-links"><a href="https://wa.me/918327641735">💬</a><a href="mailto:contact.augx@gmail.com">✉</a></div></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">E-Commerce</a></li><li><a href="services.html">SaaS Apps</a></li><li><a href="services.html">AI Integration</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/918327641735">+91 8327641735</a></li><li><a href="mailto:contact.augx@gmail.com">contact.augx@gmail.com</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2024 <span>AugWeb</span> — Since <span>2016</span></div><div style="color:var(--gold-dim)">BUILT TO DOMINATE</div><a href="contact.html" style="color:var(--gold);text-decoration:none;font-family:var(--font-mono);font-size:0.65rem;letter-spacing:2px">START A PROJECT →</a></div>
+</footer>
+<script src="script.js"></script>
+<script>
+function toggleItem(el) {
+  const item = el.closest('.faq-item');
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>
